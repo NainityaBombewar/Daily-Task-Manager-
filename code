@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Daily Tasks</title>
+
+  <style>
+
+    body{
+      background-color: lightblue;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .box{
+      background-color: white;
+      width: 350px;
+      margin: auto;
+      margin-top: 80px;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input{
+      padding: 8px;
+      width: 200px;
+    }
+
+    button{
+      padding: 8px;
+      background-color: blue;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    li{
+      margin-top: 10px;
+      text-align: left;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+
+    <h2>My Daily Tasks</h2>
+
+    <input type="text" id="task">
+    
+    <button onclick="addTask()">Add</button>
+
+    <ul id="list"></ul>
+
+  </div>
+
+  <script>
+
+    function addTask(){
+
+      var taskInput = document.getElementById("task");
+
+      var taskText = taskInput.value;
+
+      if(taskText == ""){
+        alert("Enter a task");
+      }
+
+      else{
+
+        var li = document.createElement("li");
+
+        li.innerHTML = taskText + " <button onclick='removeTask(this)'>Delete</button>";
+
+        document.getElementById("list").appendChild(li);
+
+        taskInput.value = "";
+
+      }
+
+    }
+
+    function removeTask(button){
+
+      button.parentElement.remove();
+
+    }
+
+  </script>
+
+</body>
+</html>
